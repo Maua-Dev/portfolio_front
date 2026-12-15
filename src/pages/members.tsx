@@ -5,6 +5,7 @@ import Navbar from "../components/navbarMobile";
 import InfoComponentImages from "../components/infoComponentElements/infoComponentImages";
 import MembersCarousel from "../components/memberCarousel";
 import QuoteCarousel from "../components/quoteCarousel";
+import EditCard from "../components/editCard";
 
 import membersImage1 from "../assets/membersImage1.png";
 import membersImage2 from "../assets/membersImage2.png";
@@ -32,6 +33,8 @@ export default function Members() {
   const [quoteMembers, setQuoteMembers] = useState<QuoteCarouselMember[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingMember, setEditingMember] = useState<QuoteCarouselMember | null>(null);
 
   useEffect(() => {
     fetchMemberInfo()
@@ -47,6 +50,25 @@ export default function Members() {
     if (filter === "ALL") return homeMembers;
     return homeMembers.filter((m) => (m.area || "").toUpperCase() === filter);
   }, [filter, homeMembers]);
+
+  const handleEdit = (member: QuoteCarouselMember) => {
+    setEditingMember(member);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setEditingMember(null);
+  };
+
+  const handleConfirmModal = (data: QuoteCarouselMember) => {
+    setQuoteMembers((prev) =>
+      editingMember
+        ? prev.map((m) => (m === editingMember ? data : m))
+        : [...prev, data],
+    );
+    handleCloseModal();
+  };
 
   return (
     <div className="bg-coolWhite flex flex-col min-h-screen overflow-x-hidden">
@@ -98,13 +120,20 @@ export default function Members() {
               </div>
               <div className="flex flex-col justify-center items-center mb-6">
                 <div className="w-full max-w-6xl mt-8 md:mt-12">
-                  <QuoteCarousel members={quoteMembers} />
+                  <QuoteCarousel members={quoteMembers} onEdit={handleEdit} />
                 </div>
               </div>
             </>
           )}
         </main>
       </div>
+      {isModalOpen && (
+        <EditCard
+          member={editingMember}
+          onConfirm={handleConfirmModal}
+          onClose={handleCloseModal}
+        />
+      )}
       <Footer />
     </div>
   );

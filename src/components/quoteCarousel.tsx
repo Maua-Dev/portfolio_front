@@ -5,6 +5,7 @@ import { FALLBACK_PROFILE_IMAGE_URL } from "../utils/constants";
 
 type QuoteCarouselProps = {
   members: QuoteCarouselMember[];
+  onEdit?: (member: QuoteCarouselMember) => void;
 };
 
 const CYCLES = 5;
@@ -12,7 +13,7 @@ const MID_CYCLE = Math.floor(CYCLES / 2);
 const GAP = 8;
 const FALLBACK_ITEM_WIDTH = 408;
 
-export default function QuoteCarousel({ members }: QuoteCarouselProps) {
+export default function QuoteCarousel({ members, onEdit }: QuoteCarouselProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const firstItemRef = useRef<HTMLDivElement | null>(null);
 
@@ -214,6 +215,7 @@ export default function QuoteCarousel({ members }: QuoteCarouselProps) {
                     name={member.name}
                     area={member.role}
                     quote={member.quote}
+                    onEdit={onEdit ? () => onEdit(member) : undefined}
                   />
                 </div>
               </div>
