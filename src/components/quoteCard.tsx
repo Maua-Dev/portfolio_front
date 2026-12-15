@@ -1,8 +1,11 @@
+import { GoPencil } from "react-icons/go";
+
 type QuoteCardProps = {
   image: string;
   name: string;
   area: string;
   quote: string;
+  onEdit?: () => void;
 };
 
 export default function QuoteCard({
@@ -10,6 +13,7 @@ export default function QuoteCard({
   name,
   area,
   quote,
+  onEdit,
 }: QuoteCardProps) {
   return (
     <div className="flex flex-col gap-0 w-[78vw] xs:w-[320px] sm:w-[400px] max-w-[400px]">
@@ -22,6 +26,16 @@ export default function QuoteCard({
           <p className="text-base sm:text-lg">{name}</p>
           <p className="text-sm sm:text-base">{area}</p>
         </div>
+        {onEdit && (
+          <button
+            type="button"
+            aria-label="Editar depoimento"
+            onClick={onEdit}
+            className="ml-auto self-end text-white hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-white 
+            transition hover:-translate-y-1" >
+            <GoPencil size={20} />
+          </button>
+        )}
       </div>
     </div>
   );
